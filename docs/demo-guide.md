@@ -60,8 +60,43 @@
 | 连接失败 | 后端没启动 | 先 `build.cmd spring-boot:run` |
 | 数据是旧的 | 演示过多次 | 重跑 `schema.sql` + `seed.sql` |
 
-## 五、如果不让用 Postman
+## 五、用 Apifox 演示（课程推荐）
 
-课程允许 Apifox 或 Postman。Apifox 导入方式相同：`导入数据 → Postman → 选择 JSON`。
+### 5.1 导入集合
 
-备用方案：打开 `http://localhost:8080/doc.html`，在对应接口点「调试」逐个发送，效果一样，只是慢一点。
+1. 打开 Apifox → 进入项目；
+2. 左侧「导入」或 `项目设置 → 导入数据 → Postman`；
+3. 选择 `docs/api-test/T47-demo.postman_collection.json` → 导入；
+4. 右上角「环境管理」新建环境，变量：`baseUrl = http://localhost:8080`。
+
+### 5.2 保存 Token 和订单号（Apifox 手动方式）
+
+Apifox 对 Postman 的 `pm.*` 脚本支持有限，导入后脚本可能不执行，**手动保存三个变量即可**：
+
+| 步骤 | 操作 |
+|---|---|
+| 发送 01 审核员登录 | 响应里复制 `data.token`，粘贴到环境变量 `auditorToken` |
+| 发送 02 客户登录 | 复制 `data.token`，粘贴到环境变量 `customerToken` |
+| 发送 03 创建订单 | 复制 `data.id`，粘贴到环境变量 `orderId` |
+
+之后 04–12 的请求会自动使用 `{{auditorToken}}`、`{{customerToken}}`、`{{orderId}}`。
+
+### 5.3 更省事的做法：后置提取变量
+
+在 01/02/03 请求的「后置操作」里添加「提取变量」：
+
+| 请求 | JSONPath | 变量名 |
+|---|---|---|
+| 01 审核员登录 | `$.data.token` | `auditorToken` |
+| 02 客户登录 | `$.data.token` | `customerToken` |
+| 03 创建订单 | `$.data.id` | `orderId` |
+
+设置一次，之后每次发送都会自动更新变量。
+
+### 5.4 查看接口文档
+
+Apifox 也支持直接导入 OpenAPI：`导入数据 → OpenAPI`，选择 `docs/api-doc/openapi.json`，会得到 27 个接口的文档（但没有演示顺序，演示仍用上面的集合）。
+
+### 5.5 备用方案
+
+打开 `http://localhost:8080/doc.html`，在对应接口点「调试」逐个发送，效果一样，只是慢一点。
