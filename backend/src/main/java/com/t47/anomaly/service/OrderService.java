@@ -3,6 +3,7 @@ package com.t47.anomaly.service;
 import com.t47.anomaly.common.PageResult;
 import com.t47.anomaly.dto.OrderCreateDTO;
 import com.t47.anomaly.dto.OrderQueryDTO;
+import com.t47.anomaly.dto.OrderUpdateDTO;
 import com.t47.anomaly.vo.OrderDetailVO;
 import com.t47.anomaly.vo.OrderVO;
 import com.t47.anomaly.vo.StatusLogVO;
@@ -28,6 +29,9 @@ public interface OrderService {
 
     /** 客户取消订单 */
     void cancel(Long id);
+
+    /** 修改订单（仅 CREATED，仅本人） */
+    OrderVO update(Long id, OrderUpdateDTO dto);
 
     /** 订单状态日志 */
     List<StatusLogVO> logs(Long id);

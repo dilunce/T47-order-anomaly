@@ -5,6 +5,7 @@ import com.t47.anomaly.common.PageResult;
 import com.t47.anomaly.common.Result;
 import com.t47.anomaly.dto.OrderQueryDTO;
 import com.t47.anomaly.enums.RoleCode;
+import com.t47.anomaly.enums.RuleCode;
 import com.t47.anomaly.service.AnomalyService;
 import com.t47.anomaly.vo.AnomalyVO;
 import com.t47.anomaly.vo.OrderVO;
@@ -19,7 +20,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
 /**
  * AI 标注接口。
@@ -46,10 +49,11 @@ public class AnomalyController {
         return Result.success(anomalyService.listByOrder(id));
     }
 
-    @Operation(summary = "待核实列表", description = "状态为 FLAGGED 的订单，按风险分倒序")
-    @RequireRole({RoleCode.AUDITOR, RoleCode.ADMIN})
-    @GetMapping("/anomalies/todo")
-    public Result<PageResult<OrderVO>> todo(@Valid OrderQueryDTO query) {
-        return Result.success(anomalyService.todo(query));
+    @Operation(summary = "规则字典", description = "返回所有异常识别规则编码与名称，供前端展示筛选条件")
+    @GetMapping("/rules")
+    public Result<List<Map<String, String>>> rules() {
+        return Result.success(Arrays.stream(RuleCode.values())
+                .map(rule -> Map.of("code", rule.name(), "name", rule.getRuleName()))
+                .toList());
     }
 }

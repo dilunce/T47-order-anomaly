@@ -10,6 +10,7 @@ import com.t47.anomaly.common.PageResult;
 import com.t47.anomaly.common.ResultCode;
 import com.t47.anomaly.dto.OrderCreateDTO;
 import com.t47.anomaly.dto.OrderQueryDTO;
+import com.t47.anomaly.dto.OrderUpdateDTO;
 import com.t47.anomaly.entity.AiAnomalyResult;
 import com.t47.anomaly.entity.BizOrder;
 import com.t47.anomaly.entity.OrderHandleRecord;
@@ -168,6 +169,38 @@ public class OrderServiceImpl implements OrderService {
         BizOrder order = requireOrder(id);
         checkOwner(order);
         return listLogs(id);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public OrderVO update(Long id, OrderUpdateDTO dto) {
+        BizOrder order = requireOrder(id);
+        checkOwner(order);
+        if (!OrderStatus.CREATED.name().equals(order.getStatus())) {
+            throw new BizException(ResultCode.ILLEGAL_STATUS, "只有待识别（CREATED）状态的订单可以修改");
+        }
+        if (StringUtils.hasText(dto.getReceiverName())) {
+            order.setReceiverName(dto.getReceiverName());
+        }
+        if (StringUtils.hasText(dto.getReceiverPhone())) {
+            order.setReceiverPhone(dto.getReceiverPhone());
+        }
+        if (StringUtils.hasText(dto.getReceiverAddress())) {
+            order.setReceiverAddress(dto.getReceiverAddress());
+        }
+        if (dto.getRemark() != null) {
+            order.setRemark(dto.getRemark());
+        }
+        order.setUpdatedAt(LocalDateTime.now());
+        // 乐观锁：带上 version 更新，并发修改时影响行数为 0
+        if (orderMapper.updateById(order) == 0) {
+            throw new BizException(ResultCode.CONFLICT, "订单已被他人修改，请刷新后重试");
+        }
+        SysUser customer = userMapper.selectById(order.getCustomerId());
+        OrderVO vo = new OrderVO();
+        BeanUtils.copyProperties(order, vo);
+        vo.setCustomerName(customer == null ? null : customer.getRealName());
+        return vo;
     }
 
     // ------------------------------------------------------------------

@@ -5,6 +5,7 @@ import com.t47.anomaly.common.PageResult;
 import com.t47.anomaly.common.Result;
 import com.t47.anomaly.dto.OrderCreateDTO;
 import com.t47.anomaly.dto.OrderQueryDTO;
+import com.t47.anomaly.dto.OrderUpdateDTO;
 import com.t47.anomaly.enums.RoleCode;
 import com.t47.anomaly.service.OrderService;
 import com.t47.anomaly.vo.OrderDetailVO;
@@ -18,6 +19,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -60,6 +62,12 @@ public class OrderController {
     @GetMapping("/{id}")
     public Result<OrderDetailVO> detail(@PathVariable Long id) {
         return Result.success(orderService.detail(id));
+    }
+
+    @Operation(summary = "修改订单", description = "仅 CREATED 状态、仅本人，可修改收货信息与备注")
+    @PutMapping("/{id}")
+    public Result<OrderVO> update(@PathVariable Long id, @Valid @RequestBody OrderUpdateDTO dto) {
+        return Result.success(orderService.update(id, dto));
     }
 
     @Operation(summary = "取消订单", description = "仅 CREATED 状态、仅本人订单")
