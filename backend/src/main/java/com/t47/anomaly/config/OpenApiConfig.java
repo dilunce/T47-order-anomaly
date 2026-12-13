@@ -21,6 +21,6 @@ public class OpenApiConfig {
                 .title("T47 AI 订单异常识别助手 API")
                 .version("1.0.0")
                 .description("JavaWeb 课程期末项目：订单异常标注、人工核实、处理与统计。")
-                .contact(new Contact().name("T47 小组")));
+                .contact(new Contact().name("第18组")));
     }
 }
