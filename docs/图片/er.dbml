@@ -1,0 +1,129 @@
+Table sys_role {
+  id bigint [pk, increment, not null]
+  code varchar(32) [not null, unique]
+  name varchar(64) [not null]
+  description varchar(255)
+  created_at datetime [not null]
+}
+
+Table sys_user {
+  id bigint [pk, increment, not null]
+  username varchar(64) [not null, unique]
+  password varchar(100) [not null]
+  real_name varchar(64) [not null]
+  phone varchar(20)
+  role_id bigint [not null]
+  status tinyint [not null]
+  created_at datetime [not null]
+  updated_at datetime [not null]
+  indexes {
+    (role_id) [name: 'idx_user_role']
+  }
+}
+
+Table biz_order {
+  id bigint [pk, increment, not null]
+  order_no varchar(32) [not null, unique]
+  customer_id bigint [not null]
+  item_name varchar(128) [not null]
+  amount decimal(12,2) [not null]
+  receiver_name varchar(64) [not null]
+  receiver_phone varchar(20) [not null]
+  receiver_address varchar(255) [not null]
+  status varchar(16) [not null]
+  anomaly_flag tinyint [not null]
+  risk_score int [not null]
+  version int [not null]
+  remark varchar(255)
+  deleted tinyint [not null]
+  created_at datetime [not null]
+  updated_at datetime [not null]
+  indexes {
+    (status, created_at) [name: 'idx_order_status_created']
+    (customer_id) [name: 'idx_order_customer']
+  }
+}
+
+Table ai_anomaly_result {
+  id bigint [pk, increment, not null]
+  order_id bigint [not null]
+  rule_code varchar(32) [not null]
+  rule_name varchar(64) [not null]
+  score int [not null]
+  level varchar(16) [not null]
+  reason varchar(255) [not null]
+  model_version varchar(32) [not null]
+  created_at datetime [not null]
+  indexes {
+    (order_id, rule_code) [name: 'uk_anomaly_order_rule', unique]
+    (rule_code) [name: 'idx_anomaly_rule']
+  }
+}
+
+Table order_verify_record {
+  id bigint [pk, increment, not null]
+  order_id bigint [not null, unique]
+  auditor_id bigint [not null]
+  result varchar(16) [not null]
+  remark varchar(255)
+  created_at datetime [not null]
+  indexes {
+    (auditor_id) [name: 'idx_verify_auditor']
+  }
+}
+
+Table order_handle_record {
+  id bigint [pk, increment, not null]
+  order_id bigint [not null]
+  handler_id bigint [not null]
+  action varchar(16) [not null]
+  remark varchar(255)
+  created_at datetime [not null]
+  indexes {
+    (order_id) [name: 'idx_handle_order']
+    (handler_id) [name: 'idx_handle_handler']
+  }
+}
+
+Table order_status_log {
+  id bigint [pk, increment, not null]
+  order_id bigint [not null]
+  from_status varchar(16)
+  to_status varchar(16) [not null]
+  operator_id bigint
+  operator_role varchar(16)
+  remark varchar(255)
+  created_at datetime [not null]
+  indexes {
+    (order_id) [name: 'idx_status_log_order']
+    (created_at) [name: 'idx_status_log_time']
+  }
+}
+
+Table sys_operation_log {
+  id bigint [pk, increment, not null]
+  user_id bigint
+  module varchar(32) [not null]
+  action varchar(64) [not null]
+  method varchar(10) [not null]
+  uri varchar(255) [not null]
+  ip varchar(64)
+  cost_ms int [not null]
+  success tinyint [not null]
+  error_msg varchar(500)
+  created_at datetime [not null]
+  indexes {
+    (user_id) [name: 'idx_op_user']
+    (created_at) [name: 'idx_op_time']
+  }
+  Note: '独立审计表，user_id 可为空且无数据库外键'
+}
+
+Ref: sys_user.role_id > sys_role.id
+Ref: biz_order.customer_id > sys_user.id
+Ref: ai_anomaly_result.order_id > biz_order.id
+Ref: order_verify_record.order_id - biz_order.id
+Ref: order_verify_record.auditor_id > sys_user.id
+Ref: order_handle_record.order_id > biz_order.id
+Ref: order_handle_record.handler_id > sys_user.id
+Ref: order_status_log.order_id > biz_order.id

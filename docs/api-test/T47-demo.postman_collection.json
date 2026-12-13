@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "T47 演示专用（照着点即可）",
+    "description": "答辩演示用：按顺序点击 Send，即可完整演示 主流程 + 异常 + 越权 + 统计。导入后先确认变量 baseUrl=http://localhost:8080。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "auditorToken", "value": "" },
+    { "key": "customerToken", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 审核员登录（点一次，自动存 Token）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\"username\":\"auditor01\",\"password\":\"123456\"}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('登录成功 200', function(){ pm.response.to.have.status(200); });",
+        "pm.collectionVariables.set('auditorToken', pm.response.json().data.token);"
+      ] } }]
+    },
+    {
+      "name": "02 客户登录（点一次，自动存 Token）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": { "mode": "raw", "raw": "{\"username\":\"customer01\",\"password\":\"123456\"}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('登录成功 200', function(){ pm.response.to.have.status(200); });",
+        "pm.collectionVariables.set('customerToken', pm.response.json().data.token);"
+      ] } }]
+    },
+    {
+      "name": "03 创建订单（6800 元，自动存订单号）",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{customerToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/orders",
+        "body": { "mode": "raw", "raw": "{\"itemName\":\"模拟商品-智能手表\",\"amount\":6800.00,\"receiverName\":\"模拟用户05\",\"receiverPhone\":\"13800000005\",\"receiverAddress\":\"模拟省A市B区模拟路1号\",\"remark\":\"答辩演示订单\"}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('创建成功 200', function(){ pm.response.to.have.status(200); });",
+        "pm.collectionVariables.set('orderId', pm.response.json().data.id);"
+      ] } }]
+    },
+    {
+      "name": "04 AI 扫描（变 FLAGGED，看命中理由）",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{auditorToken}}" }],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/ai-scan"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('状态为 FLAGGED', function(){ pm.expect(pm.response.json().data.status).to.eql('FLAGGED'); });"
+      ] } }]
+    },
+    {
+      "name": "05 查看命中理由（可解释性）",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{auditorToken}}" }],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/anomalies"
+      }
+    },
+    {
+      "name": "06 核实确认（FLAGGED → CONFIRMED）",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{auditorToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/verify",
+        "body": { "mode": "raw", "raw": "{\"result\":\"CONFIRMED\",\"remark\":\"核实为异常，转处理\"}" }
+      }
+    },
+    {
+      "name": "07 处理退款（CONFIRMED → PROCESSED）",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{auditorToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/handle",
+        "body": { "mode": "raw", "raw": "{\"action\":\"REFUND\",\"remark\":\"已原路退款\"}" }
+      }
+    },
+    {
+      "name": "08 关闭订单（PROCESSED → CLOSED）",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{auditorToken}}" }
+        ],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}/close",
+        "body": { "mode": "raw", "raw": "{\"remark\":\"处理完成\"}" }
+      }
+    },
+    {
+      "name": "09 订单详情（看 5 条状态日志）",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{auditorToken}}" }],
+        "url": "{{baseUrl}}/api/orders/{{orderId}}"
+      }
+    },
+    {
+      "name": "10 统计概览（异常数、误报率）",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{auditorToken}}" }],
+        "url": "{{baseUrl}}/api/stats/overview"
+      }
+    },
+    {
+      "name": "11 越权演示：客户访问管理员接口（403）",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+        "url": "{{baseUrl}}/api/admin/users"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('应该 403', function(){ pm.response.to.have.status(403); });"
+      ] } }]
+    },
+    {
+      "name": "12 越权演示：客户访问他人订单（403）",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+        "url": "{{baseUrl}}/api/orders/5"
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('应该 403', function(){ pm.response.to.have.status(403); });"
+      ] } }]
+    }
+  ]
+}
