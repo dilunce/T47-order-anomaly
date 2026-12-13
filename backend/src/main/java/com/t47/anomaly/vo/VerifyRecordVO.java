@@ -5,9 +5,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * 核实记录出参。
- */
 @Data
 public class VerifyRecordVO {
 

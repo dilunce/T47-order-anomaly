@@ -3,9 +3,6 @@ package com.t47.anomaly.dto;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-/**
- * 修改用户角色入参。
- */
 @Data
 public class UserRoleDTO {
 

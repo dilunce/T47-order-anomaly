@@ -8,9 +8,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * 用户实体，对应 sys_user 表。
- */
 @Data
 @TableName("sys_user")
 public class SysUser {

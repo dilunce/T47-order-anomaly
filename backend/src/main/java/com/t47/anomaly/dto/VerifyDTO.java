@@ -5,9 +5,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-/**
- * 人工核实入参。
- */
 @Data
 public class VerifyDTO {
 

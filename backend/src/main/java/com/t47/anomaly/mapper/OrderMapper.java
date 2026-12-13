@@ -12,11 +12,6 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * 订单 Mapper。
- *
- * <p>单表增删改查用 BaseMapper；多表关联与聚合查询用注解 SQL。</p>
- */
 @Mapper
 public interface OrderMapper extends BaseMapper<BizOrder> {
 

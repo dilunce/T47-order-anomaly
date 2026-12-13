@@ -7,9 +7,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * 状态变更日志，对应 order_status_log 表。
- */
 @Data
 @TableName("order_status_log")
 public class OrderStatusLog {

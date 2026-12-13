@@ -4,9 +4,6 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
-/**
- * 规则命中统计出参。
- */
 @Data
 public class RuleStatVO {
 

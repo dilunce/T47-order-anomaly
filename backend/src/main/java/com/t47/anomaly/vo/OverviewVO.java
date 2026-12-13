@@ -4,9 +4,6 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
-/**
- * 统计概览出参。
- */
 @Data
 public class OverviewVO {
 

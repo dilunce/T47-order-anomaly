@@ -5,9 +5,6 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
-/**
- * 修改用户状态入参。
- */
 @Data
 public class UserStatusDTO {
 

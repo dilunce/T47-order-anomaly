@@ -6,9 +6,6 @@ import com.t47.anomaly.entity.SysUser;
 
 import java.time.LocalDateTime;
 
-/**
- * 用户出参。绝不包含 password 字段。
- */
 public record UserVO(
         Long id,
         String username,

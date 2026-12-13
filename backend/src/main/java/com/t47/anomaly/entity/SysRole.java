@@ -7,9 +7,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * 角色实体，对应 sys_role 表。
- */
 @Data
 @TableName("sys_role")
 public class SysRole {

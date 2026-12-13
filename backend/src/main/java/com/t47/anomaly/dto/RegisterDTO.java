@@ -5,12 +5,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-/**
- * 注册入参。
- *
- * <p>注册只能创建 CUSTOMER 角色，角色提升必须由管理员操作，
- * 避免有人注册时自己传 roleId=1 变成管理员。</p>
- */
 @Data
 public class RegisterDTO {
 

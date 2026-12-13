@@ -4,9 +4,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
-/**
- * 修改订单入参（仅 CREATED 状态可改，且只能改收货信息与备注）。
- */
 @Data
 public class OrderUpdateDTO {
 

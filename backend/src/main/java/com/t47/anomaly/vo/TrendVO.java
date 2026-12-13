@@ -2,9 +2,6 @@ package com.t47.anomaly.vo;
 
 import lombok.Data;
 
-/**
- * 按天统计出参。
- */
 @Data
 public class TrendVO {
 

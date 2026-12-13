@@ -6,9 +6,6 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/**
- * 订单列表 / 详情出参（详情由多表 JOIN 查询返回）。
- */
 @Data
 public class OrderVO {
 

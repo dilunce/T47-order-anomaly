@@ -5,9 +5,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * AI 标注明细出参。
- */
 @Data
 public class AnomalyVO {
 

@@ -5,9 +5,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * 处理记录出参。
- */
 @Data
 public class HandleRecordVO {
 

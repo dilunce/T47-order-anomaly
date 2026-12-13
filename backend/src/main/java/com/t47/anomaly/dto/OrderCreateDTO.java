@@ -10,9 +10,6 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
-/**
- * 创建订单入参。
- */
 @Data
 public class OrderCreateDTO {
 

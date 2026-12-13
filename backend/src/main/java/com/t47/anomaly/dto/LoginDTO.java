@@ -3,9 +3,6 @@ package com.t47.anomaly.dto;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
-/**
- * 登录入参。
- */
 @Data
 public class LoginDTO {
 

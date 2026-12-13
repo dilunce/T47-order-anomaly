@@ -6,9 +6,6 @@ import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
-/**
- * 核实记录 Mapper。
- */
 @Mapper
 public interface OrderVerifyRecordMapper extends BaseMapper<OrderVerifyRecord> {
 

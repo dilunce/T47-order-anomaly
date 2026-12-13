@@ -8,9 +8,6 @@ import org.springframework.format.annotation.DateTimeFormat;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * 订单多条件分页查询入参（全部可选）。
- */
 @Data
 public class OrderQueryDTO {
 

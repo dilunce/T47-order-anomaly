@@ -7,9 +7,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * AI 异常标注结果，对应 ai_anomaly_result 表。
- */
 @Data
 @TableName("ai_anomaly_result")
 public class AiAnomalyResult {

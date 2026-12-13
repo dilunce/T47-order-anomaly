@@ -5,9 +5,6 @@ import lombok.Data;
 
 import java.time.LocalDateTime;
 
-/**
- * 状态日志出参。
- */
 @Data
 public class StatusLogVO {
 

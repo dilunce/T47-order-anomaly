@@ -8,9 +8,6 @@ import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
-/**
- * AI 标注结果 Mapper。
- */
 @Mapper
 public interface AiAnomalyResultMapper extends BaseMapper<AiAnomalyResult> {
 

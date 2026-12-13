@@ -9,9 +9,6 @@ import lombok.Data;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-/**
- * 订单实体，对应 biz_order 表。
- */
 @Data
 @TableName("biz_order")
 public class BizOrder {
