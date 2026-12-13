@@ -124,7 +124,8 @@ stateDiagram-v2
 ### 5.3 日志
 
 - 关键操作使用 SLF4J 记录，不打印敏感字段；
-- 每次状态变更写入 `order_status_log`（处理人、角色、备注、时间）。
+- 每次状态变更写入 `order_status_log`（处理人、角色、备注、时间）；
+- 通过 AOP 切面拦截所有 Controller，把模块、方法、URI、耗时、成功/失败写入 `sys_operation_log`，不记录请求体（避免密码、Token 落库）。
 
 ### 5.4 可维护性
 
